@@ -1,0 +1,28 @@
+industry,use_case,users,requests_per_day,avg_input_tokens,avg_output_tokens
+Healthcare,Medical Diagnosis Assistant,10000,50000,3000,1000
+Healthcare,Appointment Booking Assistant,50000,200000,300,150
+Healthcare,Patient Record Summarization,5000,20000,5000,1500
+
+Government,Grievance Analysis,20000,50000,2000,800
+Government,Citizen Support Chatbot,50000,300000,500,300
+Government,Document Summarization,10000,25000,4000,1200
+
+Finance,Fraud Detection,10000,100000,1000,500
+Finance,Loan Recommendation,5000,20000,2500,1000
+Finance,Customer Support,50000,300000,500,300
+
+Education,AI Tutor,100000,500000,800,500
+Education,Assignment Assistant,50000,200000,1500,800
+Education,Question Generation,20000,100000,1000,600
+
+Enterprise,Knowledge Assistant,20000,100000,1500,800
+Enterprise,HR Assistant,10000,50000,1000,500
+Enterprise,Meeting Summarization,5000,10000,5000,1500
+
+Marketing,Content Generation,10000,50000,1200,1000
+Marketing,Social Media Assistant,20000,100000,800,600
+
+Legal,Contract Review,5000,10000,6000,1500
+Legal,Case Summarization,5000,10000,5000,1200
+
+Research,Literature Review Assistant,5000,15000,8000,2000

@@ -1,0 +1,28 @@
+industry,use_case,hallucination_risk,verification_level,compliance_level,privacy_requirement
+Healthcare,Medical Diagnosis Assistant,High,High,High,High
+Healthcare,Appointment Booking Assistant,Medium,Medium,High,High
+Healthcare,Patient Record Summarization,High,High,High,High
+
+Government,Grievance Analysis,High,High,High,High
+Government,Citizen Support Chatbot,Medium,Medium,High,High
+Government,Document Summarization,Medium,High,High,High
+
+Finance,Fraud Detection,High,High,High,High
+Finance,Loan Recommendation,High,High,High,High
+Finance,Customer Support,Medium,Medium,High,High
+
+Education,AI Tutor,Medium,Medium,Medium,Medium
+Education,Assignment Assistant,Medium,Medium,Medium,Low
+Education,Question Generation,Low,Low,Low,Low
+
+Enterprise,Knowledge Assistant,Medium,Medium,Medium,Medium
+Enterprise,HR Assistant,Medium,Medium,Medium,High
+Enterprise,Meeting Summarization,Low,Low,Medium,Medium
+
+Marketing,Content Generation,Low,Low,Low,Low
+Marketing,Social Media Assistant,Low,Low,Low,Low
+
+Legal,Contract Review,High,High,High,High
+Legal,Case Summarization,High,High,High,High
+
+Research,Literature Review Assistant,Medium,High,Medium,Medium

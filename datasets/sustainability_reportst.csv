@@ -1,0 +1,17 @@
+organization,year,metric,value,unit,category
+Microsoft,2024,Contracted Renewable Energy,34,GW,Energy
+Microsoft,2024,New Renewable Energy Added,19,GW,Energy
+Microsoft,2024,Contracted Carbon Removal,29.8,Million tCO2e,Carbon
+Microsoft,2024,Scope1_2_Emission_Reduction,30,Percent,Carbon
+Microsoft,2024,Scope3_Emission_Increase,26,Percent,Carbon
+Microsoft,2024,Water Access Impact,1500000,People,Water
+Microsoft,2024,Contracted Water Replenishment,104000000,Cubic_Meters,Water
+Microsoft,2024,Operational Waste Diverted,114000,Metric_Tons,Waste
+Microsoft,2024,Protected Land,17000,Acres,Ecosystem
+Microsoft,2024,Climate Innovation Fund Investment,793,Million_USD,Investment
+Google,2024,Data_Center_Energy_Emission_Reduction,12,Percent,Carbon
+Google,2024,Water_Replenished,4500000000,Gallons,Water
+Google,2024,Freshwater_Replenishment_Rate,64,Percent,Water
+Google,2024,Clean_Energy_Contracts,8,GW,Energy
+Google,2024,TPU_Efficiency_Improvement,30,Times,Efficiency
+Google,2024,Customer_Emission_Reduction,26000000,Metric_Tons_CO2e,Carbon
