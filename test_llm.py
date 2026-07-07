@@ -1,4 +1,4 @@
-from llm_config import llm
+from config.llm_config import llm
 
 
 

@@ -1,4 +1,3 @@
-#n190578
 from langchain_ollama import OllamaLLM
 
 

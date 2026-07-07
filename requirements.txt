@@ -1,0 +1,6 @@
+crewai
+fastapi
+langchain-ollama
+matplotlib
+numpy
+pandas

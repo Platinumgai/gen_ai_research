@@ -6,7 +6,7 @@ from pathlib import Path
 # Add project root to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from llm_config import llm
+from config.llm_config import llm
 from tools.cost_tool import CostTool
 
 
