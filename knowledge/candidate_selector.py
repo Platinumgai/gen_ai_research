@@ -1,57 +1,55 @@
-import os
-import pandas as pd
+from knowledge.cost_registry import CostRegistry
+from knowledge.performance_registry import PerformanceRegistry
 
 
 class CandidateSelector:
 
     def __init__(self):
 
-        base_path = os.path.dirname(__file__)
+        self.cost_registry = CostRegistry()
 
-        self.performance_df = pd.read_csv(
-            os.path.join(
-                base_path,
-                "..",
-                "datasets",
-                "performance_dataset.csv"
-            )
-        )
+        self.performance_registry = PerformanceRegistry()
 
-        self.cost_df = pd.read_csv(
-            os.path.join(
-                base_path,
-                "..",
-                "datasets",
-                "cost_dataset.csv"
-            )
-        )
-
-    def select_models(
+    def select_candidates(
 
         self,
 
-        min_performance=75,
+        top_percent=10,
 
-        max_prompt_price=5
+        max_prompt_price=1.0
 
     ):
 
-        # Select high-performance models
-        performance_models = self.performance_df[
-            self.performance_df["leaderboard_score"] >= min_performance
-        ]
+        # Top performance models
+        performance_models = self.performance_registry.get_top_models(
+            top_percent
+        )
 
-        # Select low-cost models
-        cost_models = self.cost_df[
-            self.cost_df["prompt_price_per_1m_tokens"] <= max_prompt_price
-        ]
+        # Cheap models
+        cost_models = self.cost_registry.get_low_cost_models(
+            max_prompt_price
+        )
 
-        # Get model names
-        performance_names = set(performance_models["model_name"])
+        selected = []
 
-        cost_names = set(cost_models["name"])
+        # Convert cheap model names into a set
+        cost_model_names = set(cost_models.keys())
 
-        # Common models
-        selected = performance_names.intersection(cost_names)
+        # Match using canonical names
+        for model in performance_models:
 
-        return list(selected)
+            canonical_name = model["canonical_name"]
+
+            if canonical_name in cost_model_names:
+
+                merged = {
+
+                    **model,
+
+                    **cost_models[canonical_name]
+
+                }
+
+                selected.append(merged)
+
+        return selected

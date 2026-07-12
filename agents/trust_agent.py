@@ -1,76 +1,67 @@
-import pandas as pd
-import os
+from knowledge.trust_registry import TrustRegistry
 
 
 class TrustAgent:
 
     def __init__(self):
 
-        self.df = pd.read_csv(
-            os.path.join(os.path.dirname(__file__), "..", "datasets", "trust_dataset.csv")
-        )
+        self.registry = TrustRegistry()
 
+        self.risk_map = {
 
-    def calculate_score(self,
-                        industry,
-                        use_case):
+            "Low": 100,
 
+            "Medium": 70,
 
-        row = self.df[
-
-            (self.df["industry"]==industry)
-
-            &
-
-            (self.df["use_case"]==use_case)
-
-        ]
-
-
-        risk_map={
-
-            'Low':100,
-
-            'Medium':70,
-
-            'High':40
+            "High": 40
 
         }
 
+    def calculate_score(
+        self,
+        industry,
+        use_case
+    ):
 
-        hallucination = risk_map[
-            row.iloc[0]["hallucination_risk"]
+        trust_data = self.registry.get_trust(
+            industry,
+            use_case
+        )
+
+        if trust_data is None:
+
+            raise ValueError(
+                f"No Trust Policy found for "
+                f"Industry='{industry}' "
+                f"Use Case='{use_case}'"
+            )
+
+        hallucination = self.risk_map[
+            trust_data["hallucination_risk"]
         ]
 
-
-        verification = risk_map[
-            row.iloc[0]["verification_level"]
+        verification = self.risk_map[
+            trust_data["verification_level"]
         ]
 
-
-        compliance = risk_map[
-            row.iloc[0]["compliance_level"]
+        compliance = self.risk_map[
+            trust_data["compliance_level"]
         ]
 
-
-        privacy = risk_map[
-            row.iloc[0]["privacy_requirement"]
+        privacy = self.risk_map[
+            trust_data["privacy_requirement"]
         ]
 
+        trust_score = (
 
+            hallucination +
 
-        trust_score=(
+            verification +
 
-            hallucination+
-
-            verification+
-
-            compliance+
+            compliance +
 
             privacy
 
-        )/4
-
-
+        ) / 4
 
         return trust_score

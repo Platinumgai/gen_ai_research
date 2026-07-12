@@ -1,179 +1,83 @@
-
-from agents.cost_agent import CostAgent
 from agents.trust_agent import TrustAgent
-from agents.performance_agent import PerformanceAgent
 from agents.sustainability_agent import SustainabilityAgent
-
-
-
 
 
 class RADSAgent:
 
-
-
-
     def __init__(self):
 
+        self.trust_agent = TrustAgent()
 
-
-        self.cost_agent=CostAgent()
-
-
-        self.trust_agent=TrustAgent()
-
-
-        self.performance_agent=PerformanceAgent()
-
-
-        self.sustainability_agent=SustainabilityAgent()
-
-
-
+        self.sustainability_agent = SustainabilityAgent()
 
     def calculate_rads(
 
-            self,
+        self,
 
-            industry,
+        industry,
 
-            use_case,
+        use_case,
 
-            model_name,
-
-            hardware_name
+        deployment_plan
 
     ):
 
+        # Cost Score
+        prompt_price = deployment_plan["prompt_price"]
 
+        cost_score = max(
 
+            0,
 
-        cost=self.cost_agent.calculate_score(
-
-
-
-                    industry,
-
-                    use_case,
-
-                    model_name,
-
-                    hardware_name
-
-        )
-                
-        print("\n===== DEBUG =====")
-        print("Industry:", industry)
-        print("Use Case:", use_case)
-        print("Model:", model_name)
-        print("Hardware:", hardware_name)
-        print("Cost Agent Output:", cost)
-        print("=================\n")
-
-        
-        cost_score=cost['cost_score']
-
-
-
-
-
-        trust_score=self.trust_agent.calculate_score(
-
-
-                            industry,
-
-                            use_case
+            100 - prompt_price * 20
 
         )
 
+        # Performance Score
+        performance_score = deployment_plan["leaderboard_score"] * 2
 
+        if performance_score > 100:
 
+            performance_score = 100
 
+        # Trust Score
+        trust_score = self.trust_agent.calculate_score(
+            industry,
+            use_case
+        )
 
-        performance_score= self.performance_agent.calculate_score(
+        # Sustainability Score
+        sustainability_score = self.sustainability_agent.calculate_score(
+            deployment_plan["hardware_name"]
+        )
 
+        # Final RADS
+        rads = (
 
-                    model_name
+            0.25 * cost_score +
+
+            0.25 * trust_score +
+
+            0.25 * performance_score +
+
+            0.25 * sustainability_score
 
         )
 
+        return {
 
+            "model": deployment_plan["model_name"],
 
+            "hardware": deployment_plan["hardware_name"],
 
+            "cost_score": round(cost_score, 2),
 
-        sustainability_score=self.sustainability_agent.calculate_score(
+            "performance_score": round(performance_score, 2),
 
-                    hardware_name
+            "trust_score": round(trust_score, 2),
 
-            )
-        if performance_score is None:
-            raise ValueError(
-            "Performance Agent failed"
-        )
+            "sustainability_score": round(sustainability_score, 2),
 
-        if trust_score is None:
-            raise ValueError(
-            "Trust Agent failed"
-        )
-
-        if sustainability_score is None:
-            raise ValueError(
-            "Sustainability Agent failed"
-        )
-
-        if cost is None:
-            raise ValueError(
-            "Cost Agent failed"
-        )
-
-
-
-        rads=(
-
-
-
-                0.30*cost_score+
-
-
-                0.30*trust_score+
-
-
-                0.20*sustainability_score+
-
-
-                0.20*performance_score
-
-
-
-
-        )
-
-
-
-
-
-        return{
-
-
-            'cost_score':cost_score,
-
-
-            'trust_score':trust_score,
-
-
-            'performance_score':performance_score,
-
-
-            'sustainability_score':sustainability_score,
-
-
-            'RADS':round(
-
-                rads,
-
-                2
-
-            )
-
+            "RADS": round(rads, 2)
 
         }
